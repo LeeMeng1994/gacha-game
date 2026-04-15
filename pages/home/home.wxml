@@ -1,0 +1,107 @@
+<!-- 首页 -->
+<view class="page">
+  <!-- 顶部装饰 -->
+  <view class="header">
+    <view class="title-area">
+      <text class="title">✦ 命运之轮 ✦</text>
+      <text class="subtitle">开启你的传奇冒险</text>
+    </view>
+    <view class="stars">
+      <view class="star star1"></view>
+      <view class="star star2"></view>
+      <view class="star star3"></view>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-container">
+    <view class="stat-card">
+      <text class="stat-num">{{totalDraws}}</text>
+      <text class="stat-label">累计抽卡</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{ssrRate}}%</text>
+      <text class="stat-label">SSR概率</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{newCardCount}}</text>
+      <text class="stat-label">新获卡牌</text>
+    </view>
+  </view>
+
+  <!-- 保底进度 -->
+  <view class="guarantee-section">
+    <view class="guarantee-header">
+      <text class="guarantee-title">🌟 SSR保底进度</text>
+      <text class="guarantee-count">{{guaranteeCount}} / 90 抽</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{guaranteeProgress}}%"></view>
+      <view class="progress-glow" style="width: {{guaranteeProgress}}%"></view>
+    </view>
+    <text class="guarantee-tip">每90抽必出SSR · 已触发 {{guaranteeResetCount}} 次</text>
+  </view>
+
+  <!-- 最近抽卡 -->
+  <view class="recent-section" wx:if="{{hasRecent}}">
+    <text class="section-title">最近抽到</text>
+    <scroll-view scroll-x class="card-scroll">
+      <view class="card-list">
+        <view
+          wx:for="{{recentCards}}"
+          wx:key="uid"
+          class="mini-card card-{{item.rarity}} anim-fade-in"
+          style="animation-delay: {{index * 0.1}}s"
+        >
+          <text class="rarity-tag">{{item.rarity}}</text>
+          <text class="card-name">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 概率说明 -->
+  <view class="rate-section">
+    <text class="section-title">📊 抽卡概率</text>
+    <view class="rate-grid">
+      <view class="rate-item card-N">
+        <text class="rate-rarity">N</text>
+        <text class="rate-pct">40%</text>
+      </view>
+      <view class="rate-item card-R">
+        <text class="rate-rarity">R</text>
+        <text class="rate-pct">30%</text>
+      </view>
+      <view class="rate-item card-SR">
+        <text class="rate-rarity">SR</text>
+        <text class="rate-pct">20%</text>
+      </view>
+      <view class="rate-item card-SSR">
+        <text class="rate-rarity">SSR</text>
+        <text class="rate-pct">8%</text>
+      </view>
+      <view class="rate-item card-UR">
+        <text class="rate-rarity">UR</text>
+        <text class="rate-pct">2%</text>
+      </view>
+    </view>
+    <text class="guarantee-hint">💡 十连保底必出SR · 90连保底必出SSR</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <!-- 签到提醒 -->
+  <view class="sign-banner" wx:if="{{!signed}}">
+    <text class="sign-banner-icon">📅</text>
+    <text class="sign-banner-text">今日未签到，签到领免费抽卡</text>
+    <text class="sign-banner-link" bindtap="goSign">去签到 ›</text>
+  </view>
+  <view class="sign-banner signed-banner" wx:if="{{signed}}">
+    <text class="sign-banner-icon">✓</text>
+    <text class="sign-banner-text">今日已签到 · {{signedBanner}}</text>
+  </view>
+  <view class="action-area">
+    <button class="btn btn-primary btn-large" bindtap="goDraw">
+      🎰 前往抽卡
+    </button>
+  </view>
+</view>

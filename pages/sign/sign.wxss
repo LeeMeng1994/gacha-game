@@ -1,0 +1,319 @@
+/* 签到页样式 */
+.page {
+  padding: 0 30rpx 120rpx;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  padding: 60rpx 0 30rpx;
+}
+
+.header-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #ffd700;
+  letter-spacing: 4rpx;
+}
+
+.header-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #888;
+}
+
+/* 周历 */
+.week-calendar {
+  background: rgba(255,255,255,0.04);
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin: 20rpx 0;
+  border: 1px solid rgba(255,215,0,0.1);
+}
+
+.week-title {
+  font-size: 30rpx;
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+}
+
+.week-grid {
+  display: flex;
+  justify-content: space-between;
+}
+
+.day-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.day-name {
+  font-size: 22rpx;
+  color: #888;
+}
+
+.day-cell.day-today .day-name {
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.day-circle {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 2rpx solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-cell.day-today .day-circle {
+  border-color: #ffd700;
+  background: rgba(255,215,0,0.1);
+}
+
+.day-cell.day-signed .day-circle {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  border-color: transparent;
+}
+
+.day-cell.day-future .day-circle {
+  opacity: 0.3;
+}
+
+.check-icon {
+  font-size: 28rpx;
+  color: #1a1a2e;
+  font-weight: bold;
+}
+
+.day-num {
+  font-size: 22rpx;
+  color: #888;
+}
+
+.day-reward {
+  font-size: 20rpx;
+  color: #ff8c00;
+  min-height: 28rpx;
+}
+
+/* 统计行 */
+.stats-row {
+  display: flex;
+  margin: 20rpx 0;
+  gap: 12rpx;
+}
+
+.stat-item {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border-radius: 16rpx;
+  padding: 24rpx 12rpx;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.stat-val {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.stat-lbl {
+  display: block;
+  font-size: 22rpx;
+  color: #666;
+  margin-top: 6rpx;
+}
+
+/* 签到按钮区 */
+.sign-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+  gap: 30rpx;
+}
+
+.streak-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255,140,0,0.15);
+  border: 1px solid rgba(255,140,0,0.3);
+  border-radius: 20rpx;
+  padding: 20rpx 30rpx;
+}
+
+.streak-num {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ff8c00;
+  line-height: 1;
+}
+
+.streak-lbl {
+  display: block;
+  font-size: 22rpx;
+  color: #ff8c00;
+  margin-top: 4rpx;
+}
+
+.sign-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  box-shadow: 0 0 40rpx rgba(255,140,0,0.4);
+  border: none;
+}
+
+.sign-btn-done {
+  background: linear-gradient(135deg, #2a4a2a, #1a3a1a) !important;
+  box-shadow: none;
+  border: 2rpx solid rgba(74, 158, 255, 0.3) !important;
+}
+
+.sign-icon {
+  display: block;
+  font-size: 64rpx;
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+.sign-text {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1a1a2e;
+}
+
+.sign-btn.signed-btn .sign-text {
+  color: #4a9eff;
+}
+
+.sign-reward {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(26,26,46,0.6);
+  margin-top: 6rpx;
+}
+
+/* 奖励弹窗 */
+.reward-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.reward-card {
+  position: relative;
+  width: 560rpx;
+  background: linear-gradient(135deg, #2a1a00, #1a0f00);
+  border: 2rpx solid #ffd700;
+  border-radius: 30rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  overflow: hidden;
+}
+
+.reward-glow {
+  position: absolute;
+  top: -100rpx; left: -100rpx; right: -100rpx; bottom: -100rpx;
+  background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 60%);
+}
+
+.reward-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 20rpx;
+}
+
+.reward-num {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 10rpx;
+}
+
+.reward-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 40rpx;
+}
+
+.reward-btn {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #1a1a2e;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 20rpx;
+  border-radius: 50rpx;
+  margin-bottom: 16rpx;
+  border: none;
+}
+
+.reward-close {
+  background: transparent;
+  color: #888;
+  font-size: 26rpx;
+  border: none;
+  padding: 10rpx;
+}
+
+/* 规则 */
+.rules-section {
+  background: rgba(255,255,255,0.03);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-top: 20rpx;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.rules-title {
+  display: block;
+  font-size: 28rpx;
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+}
+
+.rule-dot {
+  color: #ff8c00;
+  flex-shrink: 0;
+}
+
+.rule-text {
+  font-size: 26rpx;
+  color: #888;
+  line-height: 1.5;
+}

@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/draw/draw",
+    "pages/sign/sign",
+    "pages/collection/collection",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "抽卡模拟器",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#1a1a2e",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#888888",
+    "selectedColor": "#ffd700",
+    "backgroundColor": "#16213e",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/draw/draw",
+        "text": "抽卡"
+      },
+      {
+        "pagePath": "pages/sign/sign",
+        "text": "签到"
+      },
+      {
+        "pagePath": "pages/collection/collection",
+        "text": "图鉴"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

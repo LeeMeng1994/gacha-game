@@ -1,0 +1,384 @@
+/* 抽卡页样式 */
+.page {
+  min-height: 100vh;
+  padding: 0 30rpx 120rpx;
+  position: relative;
+}
+
+/* 保底激活横幅 */
+.guarantee-banner {
+  text-align: center;
+  padding: 16rpx;
+  background: linear-gradient(90deg, rgba(255,140,0,0.2), rgba(255,215,0,0.2), rgba(255,140,0,0.2));
+  color: #ffd700;
+  font-size: 28rpx;
+  font-weight: bold;
+  animation: pulse 1s ease-in-out infinite;
+  border-radius: 0;
+  margin: 0 -30rpx;
+}
+
+/* 免费抽卡指示 */
+.free-strip {
+  text-align: center;
+  padding: 12rpx;
+  background: rgba(74, 158, 255, 0.1);
+  border: 1px solid rgba(74, 158, 255, 0.3);
+  border-radius: 12rpx;
+  margin: 16rpx 0;
+}
+
+.free-text {
+  font-size: 28rpx;
+  color: #4a9eff;
+}
+
+/* 保底进度条 */
+.guarantee-strip {
+  display: flex;
+  align-items: center;
+  margin: 30rpx 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  padding: 20rpx 30rpx;
+}
+
+.strip-info {
+  flex: 1;
+  text-align: center;
+}
+
+.strip-label {
+  display: block;
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 6rpx;
+}
+
+.strip-num {
+  display: block;
+  font-size: 30rpx;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.strip-divider {
+  width: 1px;
+  height: 60rpx;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 30rpx;
+}
+
+/* 抽卡区域 */
+.gacha-area {
+  position: relative;
+  height: 400rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 40rpx 0;
+}
+
+/* 背景光环 */
+.gacha-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500rpx;
+  height: 500rpx;
+}
+
+.gacha-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2rpx solid rgba(255, 215, 0, 0.2);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.ring1 { width: 300rpx; height: 300rpx; animation-delay: 0s; border-color: rgba(255, 215, 0, 0.1); }
+.ring2 { width: 400rpx; height: 400rpx; animation-delay: 0.5s; border-color: rgba(255, 140, 0, 0.15); }
+.ring3 { width: 500rpx; height: 500rpx; animation-delay: 1s; border-color: rgba(180, 74, 255, 0.1); }
+
+/* 中心抽卡按钮 */
+.gacha-center {
+  position: relative;
+  z-index: 2;
+}
+
+.gacha-btn {
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 40rpx rgba(255, 140, 0, 0.5),
+    0 0 80rpx rgba(255, 140, 0, 0.2),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.gacha-btn.drawing {
+  animation: pulse 0.5s ease-in-out infinite;
+  background: linear-gradient(135deg, #888, #555);
+}
+
+.gacha-btn:active {
+  transform: scale(0.95);
+}
+
+.gacha-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1a1a2e;
+  letter-spacing: 8rpx;
+}
+
+/* 抽卡选项按钮 */
+.draw-options {
+  display: flex;
+  gap: 30rpx;
+  margin: 40rpx 0;
+}
+
+.draw-btn {
+  flex: 1;
+  padding: 30rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a3a5c, #0d2840);
+  border: 1px solid #4a9eff;
+  box-shadow: 0 4rpx 20rpx rgba(74, 158, 255, 0.2);
+}
+
+.draw-btn[disabled] {
+  opacity: 0.5;
+}
+
+.btn-cost {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 6rpx;
+}
+
+.btn-desc {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 单抽按钮特殊颜色 */
+.single-btn {
+  background: linear-gradient(135deg, #2a2a4a, #1a1a2e);
+  border-color: #4a9eff;
+}
+
+.ten-btn {
+  background: linear-gradient(135deg, #4a3010, #2a1a00);
+  border-color: #ffd700;
+}
+
+/* 动画遮罩 */
+.draw-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+}
+
+.draw-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loading-ring {
+  width: 120rpx;
+  height: 120rpx;
+  border: 6rpx solid rgba(255, 215, 0, 0.2);
+  border-top-color: #ffd700;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 30rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 32rpx;
+  color: #ffd700;
+  letter-spacing: 4rpx;
+}
+
+/* 单抽结果弹窗 */
+.result-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 40rpx;
+}
+
+.result-card {
+  position: relative;
+  width: 500rpx;
+  padding: 60rpx 40rpx;
+  border-radius: 30rpx;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card-glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  animation: shimmer 3s infinite;
+}
+
+.result-rarity-tag {
+  display: inline-block;
+  padding: 8rpx 30rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+}
+
+.result-card-name {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 16rpx;
+  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.5);
+}
+
+.result-card-desc {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 20rpx;
+}
+
+.result-card-type {
+  display: block;
+  font-size: 32rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.result-actions {
+  display: flex;
+  gap: 30rpx;
+  margin-top: 40rpx;
+}
+
+.result-actions .btn {
+  padding: 20rpx 50rpx;
+  font-size: 30rpx;
+}
+
+/* 十连结果弹窗 */
+.ten-result-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  flex-direction: column;
+  z-index: 200;
+}
+
+.ten-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40rpx;
+  background: linear-gradient(180deg, rgba(255, 140, 0, 0.1) 0%, transparent 100%);
+}
+
+.ten-result-title {
+  font-size: 36rpx;
+  color: #ffd700;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+}
+
+.ten-close-btn {
+  font-size: 40rpx;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 10rpx 20rpx;
+}
+
+.ten-card-list {
+  flex: 1;
+  padding: 20rpx 30rpx;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16rpx;
+  align-content: start;
+}
+
+.ten-card {
+  padding: 16rpx 10rpx;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.ten-card-rarity {
+  display: block;
+  font-size: 22rpx;
+  font-weight: bold;
+  margin-bottom: 4rpx;
+}
+
+.ten-card-name {
+  display: block;
+  font-size: 22rpx;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ten-card-type {
+  display: block;
+  font-size: 24rpx;
+  margin-top: 4rpx;
+}
+
+.ten-result-actions {
+  display: flex;
+  gap: 30rpx;
+  padding: 30rpx;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.ten-result-actions .btn {
+  flex: 1;
+  padding: 24rpx;
+  font-size: 32rpx;
+}

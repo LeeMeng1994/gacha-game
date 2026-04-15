@@ -1,0 +1,171 @@
+/* 图鉴页样式 */
+.page {
+  padding: 0 20rpx 120rpx;
+  min-height: 100vh;
+}
+
+/* 统计栏 */
+.stats-bar {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 20rpx 10rpx;
+}
+
+.stat {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-n {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.stat-l {
+  display: block;
+  font-size: 22rpx;
+  color: #888;
+  margin-top: 4rpx;
+}
+
+/* 稀有度筛选 */
+.filter-scroll {
+  white-space: nowrap;
+  padding: 10rpx 10rpx 0;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12rpx;
+}
+
+.filter-btn {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  background: rgba(255, 255, 255, 0.05);
+  color: #888;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.filter-btn.active {
+  background: rgba(255, 215, 0, 0.15);
+  color: #ffd700;
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+.filter-N.active  { background: rgba(136, 136, 136, 0.2); color: #888; border-color: #888; }
+.filter-R.active  { background: rgba(74, 158, 255, 0.2); color: #4a9eff; border-color: #4a9eff; }
+.filter-SR.active { background: rgba(180, 74, 255, 0.2); color: #b44aff; border-color: #b44aff; }
+.filter-SSR.active{ background: rgba(255, 140, 0, 0.2); color: #ff8c00; border-color: #ff8c00; }
+.filter-UR.active { background: rgba(255, 215, 0, 0.2); color: #ffd700; border-color: #ffd700; }
+
+/* 类型筛选 */
+.type-filter {
+  display: flex;
+  gap: 12rpx;
+  padding: 16rpx 10rpx;
+  flex-wrap: wrap;
+}
+
+.type-btn {
+  padding: 10rpx 24rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  background: rgba(255, 255, 255, 0.03);
+  color: #888;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.type-btn.active {
+  background: rgba(74, 158, 255, 0.15);
+  color: #4a9eff;
+  border-color: rgba(74, 158, 255, 0.3);
+}
+
+/* 卡牌网格 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  padding: 20rpx 10rpx;
+}
+
+.grid-card {
+  position: relative;
+  border-radius: 16rpx;
+  padding: 20rpx 16rpx;
+  text-align: center;
+  min-height: 160rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.grid-card:active {
+  transform: scale(0.95);
+}
+
+.grid-card.not-owned {
+  opacity: 0.4;
+  filter: grayscale(0.8);
+}
+
+.grid-rarity {
+  display: block;
+  font-size: 22rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.grid-name {
+  display: block;
+  font-size: 26rpx;
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 6rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.grid-type {
+  display: block;
+  font-size: 28rpx;
+  margin-top: 4rpx;
+}
+
+.grid-count {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2rpx 10rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  color: #ffd700;
+}
+
+.not-owned-mask {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 8rpx;
+  text-align: center;
+}
+
+.not-owned-text {
+  font-size: 20rpx;
+  color: #666;
+}

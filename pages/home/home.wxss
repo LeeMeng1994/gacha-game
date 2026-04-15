@@ -1,0 +1,279 @@
+/* 首页样式 */
+.page {
+  padding: 0 30rpx 120rpx;
+  min-height: 100vh;
+}
+
+/* 顶部区域 */
+.header {
+  position: relative;
+  padding: 60rpx 0 40rpx;
+  text-align: center;
+  overflow: hidden;
+}
+
+.title-area {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  display: block;
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 30rpx rgba(255, 215, 0, 0.5);
+  letter-spacing: 8rpx;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: #888;
+  letter-spacing: 4rpx;
+}
+
+/* 星星背景 */
+.stars {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 8rpx;
+  height: 8rpx;
+  background: #ffd700;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.star1 { top: 20%; left: 15%; animation-delay: 0s; }
+.star2 { top: 40%; right: 20%; animation-delay: 0.5s; width: 6rpx; height: 6rpx; }
+.star3 { top: 10%; right: 30%; animation-delay: 1s; }
+
+/* 统计卡片 */
+.stats-container {
+  display: flex;
+  justify-content: space-between;
+  margin: 20rpx 0;
+}
+
+.stat-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  margin: 0 10rpx;
+  border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.stat-num {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+/* 保底进度 */
+.guarantee-section {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 20rpx 0;
+  border: 1px solid rgba(255, 140, 0, 0.2);
+}
+
+.guarantee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.guarantee-title {
+  font-size: 30rpx;
+  color: #ff8c00;
+  font-weight: bold;
+}
+
+.guarantee-count {
+  font-size: 26rpx;
+  color: #aaa;
+}
+
+.progress-bar {
+  position: relative;
+  height: 20rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff8c00, #ffd700);
+  border-radius: 10rpx;
+  transition: width 0.5s ease;
+}
+
+.progress-glow {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  border-radius: 10rpx;
+  animation: shimmer 2s infinite;
+}
+
+.guarantee-tip {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 最近抽卡 */
+.recent-section {
+  margin: 20rpx 0;
+}
+
+.section-title {
+  display: block;
+  font-size: 30rpx;
+  color: #ffd700;
+  margin-bottom: 20rpx;
+  font-weight: bold;
+}
+
+.card-scroll {
+  white-space: nowrap;
+}
+
+.card-list {
+  display: flex;
+  gap: 20rpx;
+}
+
+.mini-card {
+  display: inline-block;
+  width: 140rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.rarity-tag {
+  display: block;
+  font-size: 20rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.card-name {
+  display: block;
+  font-size: 24rpx;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 概率说明 */
+.rate-section {
+  margin: 30rpx 0;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rate-grid {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.rate-item {
+  flex: 1;
+  padding: 20rpx 10rpx;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.rate-rarity {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 6rpx;
+}
+
+.rate-pct {
+  display: block;
+  font-size: 22rpx;
+  color: #ccc;
+}
+
+.guarantee-hint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #888;
+  text-align: center;
+}
+
+/* 底部按钮 */
+.action-area {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+/* 签到横幅 */
+.sign-banner {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: rgba(74, 158, 255, 0.1);
+  border: 1px solid rgba(74, 158, 255, 0.3);
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin: 16rpx 0;
+  color: #4a9eff;
+  font-size: 28rpx;
+}
+
+.sign-banner.signed-banner {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+}
+
+.sign-banner-icon {
+  font-size: 32rpx;
+}
+
+.sign-banner-text {
+  flex: 1;
+}
+
+.sign-banner-link {
+  font-size: 28rpx;
+  opacity: 0.8;
+}
+
+.btn-large {
+  padding: 30rpx 100rpx;
+  font-size: 36rpx;
+  letter-spacing: 4rpx;
+}

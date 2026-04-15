@@ -1,0 +1,14 @@
+<!-- 结果展示页 -->
+<view class="page" wx:if="{{card}}">
+  <view class="result-card card-{{card.rarity}} anim-fade-in">
+    <view class="card-bg-glow"></view>
+    <text class="result-rarity">{{card.rarity}}</text>
+    <text class="result-name">{{card.name}}</text>
+    <text class="result-desc">{{card.desc}}</text>
+    <text class="result-type">{{cardTypeText}}</text>
+  </view>
+  <view class="result-actions">
+    <button class="btn btn-secondary" bindtap="goHome">返回首页</button>
+    <button class="btn btn-primary" bindtap="goDraw">继续抽卡</button>
+  </view>
+</view>

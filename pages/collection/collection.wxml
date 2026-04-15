@@ -1,0 +1,68 @@
+<!-- 图鉴页面 -->
+<view class="page">
+  <!-- 统计栏 -->
+  <view class="stats-bar">
+    <view class="stat">
+      <text class="stat-n">{{stats.owned}}</text>
+      <text class="stat-l">已拥有</text>
+    </view>
+    <view class="stat">
+      <text class="stat-n">{{stats.total}}</text>
+      <text class="stat-l">总卡牌</text>
+    </view>
+    <view class="stat">
+      <text class="stat-n">{{stats.ssrOwned}}</text>
+      <text class="stat-l">SSR+/UR</text>
+    </view>
+    <view class="stat">
+      <text class="stat-n">{{stats.collectRate}}%</text>
+      <text class="stat-l">收集率</text>
+    </view>
+  </view>
+
+  <!-- 稀有度筛选 -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-row">
+      <view class="filter-btn {{rarityFilter === 'all' ? 'active' : ''}}" bindtap="setRarityFilter" data-rarity="all">全部</view>
+      <view class="filter-btn filter-N {{rarityFilter === 'N' ? 'active' : ''}}" bindtap="setRarityFilter" data-rarity="N">N</view>
+      <view class="filter-btn filter-R {{rarityFilter === 'R' ? 'active' : ''}}" bindtap="setRarityFilter" data-rarity="R">R</view>
+      <view class="filter-btn filter-SR {{rarityFilter === 'SR' ? 'active' : ''}}" bindtap="setRarityFilter" data-rarity="SR">SR</view>
+      <view class="filter-btn filter-SSR {{rarityFilter === 'SSR' ? 'active' : ''}}" bindtap="setRarityFilter" data-rarity="SSR">SSR</view>
+      <view class="filter-btn filter-UR {{rarityFilter === 'UR' ? 'active' : ''}}" bindtap="setRarityFilter" data-rarity="UR">UR</view>
+    </view>
+  </scroll-view>
+
+  <!-- 类型筛选 -->
+  <view class="type-filter">
+    <view class="type-btn {{typeFilter === 'all' ? 'active' : ''}}" bindtap="setTypeFilter" data-type="all">全部</view>
+    <view class="type-btn {{typeFilter === 'role' ? 'active' : ''}}" bindtap="setTypeFilter" data-type="role">👤 角色</view>
+    <view class="type-btn {{typeFilter === 'weapon' ? 'active' : ''}}" bindtap="setTypeFilter" data-type="weapon">⚔️ 装备</view>
+    <view class="type-btn {{typeFilter === 'skill' ? 'active' : ''}}" bindtap="setTypeFilter" data-type="skill">✨ 技能</view>
+  </view>
+
+  <!-- 卡牌列表 -->
+  <view class="card-grid">
+    <view
+      wx:for="{{filteredCards}}"
+      wx:key="id"
+      class="grid-card card-{{item.rarity}} {{item.owned ? '' : 'not-owned'}}"
+      bindtap="showCardDetail"
+      data-card="{{item}}"
+    >
+      <text class="grid-rarity">{{item.rarity}}</text>
+      <text class="grid-name">{{item.name}}</text>
+      <text class="grid-type">{{item.typeIcon}}</text>
+      <view class="grid-count" wx:if="{{item.hasMultiple}}">
+        <text>x{{item.count}}</text>
+      </view>
+      <view class="not-owned-mask" wx:if="{{!item.isOwned}}">
+        <text class="not-owned-text">未获得</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!hasFiltered}}">
+    <text class="empty-text">没有符合条件的卡牌</text>
+  </view>
+</view>

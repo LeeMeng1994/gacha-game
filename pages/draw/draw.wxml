@@ -1,0 +1,110 @@
+<!-- 抽卡页面 -->
+<view class="page">
+  <!-- 保底激活横幅 -->
+  <view class="guarantee-banner" wx:if="{{guaranteeActive}}">
+    <text class="banner-text">🌟 保底即将触发！</text>
+  </view>
+
+  <!-- 免费抽卡指示 -->
+  <view class="free-strip" wx:if="{{hasFreeDraws}}">
+    <text class="free-text">🎁 今日免费：剩余 {{freeDraws}} 次</text>
+  </view>
+
+  <!-- 保底进度 -->
+  <view class="progress-bar">
+    <view class="strip-info">
+      <text class="strip-label">SR保底</text>
+      <text class="strip-num">{{guaranteeCount}} / 10</text>
+    </view>
+    <view class="strip-divider"></view>
+    <view class="strip-info">
+      <text class="strip-label">SSR保底</text>
+      <text class="strip-num">{{ssrGuaranteeCount}} / 90</text>
+    </view>
+  </view>
+
+  <!-- 抽卡区域 -->
+  <view class="gacha-area">
+    <view class="gacha-bg">
+      <view class="gacha-ring ring1"></view>
+      <view class="gacha-ring ring2"></view>
+      <view class="gacha-ring ring3"></view>
+    </view>
+    <view class="gacha-center">
+      <view class="gacha-btn {{isDrawing ? 'drawing' : ''}}" bindtap="doDrawOne">
+        <text class="gacha-text">{{isDrawing ? '抽取中...' : '抽卡'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 抽卡选项 -->
+  <view class="draw-options">
+    <button
+      class="draw-btn single-btn"
+      bindtap="doDrawOne"
+      disabled="{{isDrawing}}"
+    >
+      <text class="btn-cost">单抽</text>
+      <text class="btn-desc">1次</text>
+    </button>
+    <button
+      class="draw-btn ten-btn"
+      bindtap="doDrawTen"
+      disabled="{{isDrawing}}"
+    >
+      <text class="btn-cost">十连</text>
+      <text class="btn-desc">必出SR</text>
+    </button>
+  </view>
+
+  <!-- 单抽结果弹窗 -->
+  <view class="result-modal" wx:if="{{showResult}}" bindtap="closeResult">
+    <view
+      class="result-card card-{{drawResult.rarity}} anim-rotate-in"
+      catchtap="viewDetail"
+      data-card="{{drawResult}}"
+    >
+      <view class="card-glow"></view>
+      <text class="result-rarity-tag">{{drawResult.rarity}}</text>
+      <text class="result-card-name">{{drawResult.name}}</text>
+      <text class="result-card-desc">{{drawResult.desc}}</text>
+      <text class="result-card-type">{{drawResult.typeText}}</text>
+    </view>
+    <view class="result-actions">
+      <button class="btn btn-secondary" bindtap="closeResult">关闭</button>
+      <button class="btn btn-primary" bindtap="doDrawOne">再抽一张</button>
+    </view>
+  </view>
+
+  <!-- 十连结果弹窗 -->
+  <view class="ten-result-modal" wx:if="{{showTenDraw}}">
+    <view class="ten-result-header">
+      <text class="ten-result-title">✦ 十连抽卡结果 ✦</text>
+      <text class="ten-close-btn" bindtap="closeResult">✕</text>
+    </view>
+    <scroll-view scroll-y class="ten-card-list">
+      <view
+        wx:for="{{tenDrawResult.cards}}"
+        wx:key="uid"
+        class="ten-card card-{{item.rarity}} anim-slide-up"
+        style="animation-delay: {{index * 0.1}}s"
+        catchtap="viewDetail"
+        data-card="{{item}}"
+      >
+        <text class="ten-card-rarity">{{item.rarity}}</text>
+        <text class="ten-card-name">{{item.name}}</text>
+        <text class="ten-card-type">{{item.typeIcon}}</text>
+      </view>
+    </scroll-view>
+    <view class="ten-result-actions">
+      <button class="btn btn-secondary" bindtap="closeResult">关闭</button>
+      <button class="btn btn-primary" bindtap="doDrawTen">再来十连</button>
+    </view>
+  </view>
+
+  <!-- 抽卡动画遮罩 -->
+  <view class="draw-overlay {{isDrawing ? 'active' : ''}}">
+    <view class="loading-ring"></view>
+    <text class="loading-text">命运转动中...</text>
+  </view>
+</view>
